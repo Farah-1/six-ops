@@ -1,0 +1,5 @@
+[MEMORY_OPTIMIZATION_RULE]
+Condition: Memory usage < 40% of requested limit for more than 12 hours.
+Recommendation: Decrease memory request by 25-30%.
+Risk: Low, if the application has predictable traffic patterns.
+Action: Patch Kubernetes deployment.

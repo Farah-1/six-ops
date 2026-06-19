@@ -1,0 +1,21 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: memory-heavy-pod
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: memory-heavy
+  template:
+    metadata:
+      labels:
+        app: memory-heavy
+    spec:
+      containers:
+      - name: nginx
+        image: nginx:latest
+        resources:
+          requests:
+            memory: "2Gi" # حاجزين 2 جيجا
+            cpu: "500m"

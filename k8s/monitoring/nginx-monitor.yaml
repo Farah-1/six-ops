@@ -1,0 +1,16 @@
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+  name: nginx-monitor
+  namespace: monitoring # لازم يكون في الـ monitoring namespace
+  labels:
+    release: prometheus # دي Label مهمة جداً عشان الـ Operator يلقطه
+spec:
+  selector:
+    matchLabels:
+      app: memory-heavy # لازم تطابق الـ label اللي في الـ Service
+  namespaceSelector:
+    matchNames:
+      - default # هنا بنقوله يدور في الـ default namespace
+  endpoints:
+  - port: web

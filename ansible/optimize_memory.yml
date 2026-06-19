@@ -1,0 +1,16 @@
+- name: Apply Memory Optimization
+  hosts: localhost
+  tasks:
+    - name: Load optimization data from JSON
+      set_fact:
+        opt_data: "{{ lookup('file', '../logs/optimization_log.json') | from_json }}"
+    - name: Patch K8s Deployment with new memory limits
+      shell: |
+        kubectl patch deployment {{ opt_data.service_name }} \
+          --namespace {{ opt_data.namespace }} \
+          --patch '{"spec":{"template":{"spec":{"containers":[{"name":"nginx","resources":{"requests":{"memory":"{{ opt_data.recommended_value }}"}}}]}}}}'
+      register: patch_result
+
+    - name: Show result
+      debug:
+        var: patch_result.stdout
